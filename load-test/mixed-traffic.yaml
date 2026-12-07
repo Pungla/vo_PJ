@@ -1,0 +1,42 @@
+# Фоновый «живой» трафик: разные фразы (позитив, негатив, нейтрально; RU и EN) через Ingress.
+# Нужен, чтобы на дашборде Grafana было распределение предсказаний по классам.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traffic-generator
+  namespace: sentiment
+  labels:
+    app.kubernetes.io/name: traffic-generator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: traffic-generator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: traffic-generator
+    spec:
+      containers:
+        - name: curl
+          image: curlimages/curl:8.23.0
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              while true; do
+                for t in 'hello' 'I love this product, great job' 'this is terrible and slow' \
+                         'the train leaves at 10 am' 'Отличный сервис, спасибо' \
+                         'Ужасно, ничего не работает' 'Встреча назначена на понедельник' \
+                         'мне не нравится новый интерфейс' 'best purchase this year'; do
+                  curl -s -o /dev/null -G --data-urlencode "text=$t" \
+                    http://traefik.traefik.svc.cluster.local/api/sentiment
+                done
+                sleep 0.5
+              done
+          resources:
+            requests:
+              cpu: 20m
+              memory: 16Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi

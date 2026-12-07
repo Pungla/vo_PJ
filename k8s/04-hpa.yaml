@@ -1,0 +1,34 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: sentiment-api
+  namespace: sentiment
+  labels:
+    app.kubernetes.io/name: sentiment-api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: sentiment-api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50    # цель: 50 % от requests.cpu (200m), то есть ~100m на под
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Pods
+          value: 4                  # добавлять не больше 4 подов за 15 секунд
+          periodSeconds: 15
+    scaleDown:
+      stabilizationWindowSeconds: 60  # после снятия нагрузки ждать минуту, затем уменьшать
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 30

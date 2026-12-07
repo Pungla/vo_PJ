@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sentiment-api
+  namespace: sentiment
+  labels:
+    app.kubernetes.io/name: sentiment-api
+spec:
+  type: LoadBalancer              # внешний IP выдаёт `minikube tunnel` (127.0.0.1:8080)
+  selector:
+    app.kubernetes.io/name: sentiment-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http            # только бизнес-API (8080); порт Actuator 8081 наружу не публикуется
+      protocol: TCP

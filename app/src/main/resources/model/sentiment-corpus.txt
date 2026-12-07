@@ -1,0 +1,126 @@
+# Демонстрационный размеченный корпус для обучения модели тональности (RU/EN).
+# Формат: <класс> | <текст>. Классы: positive, negative, neutral.
+# Модель обучается на этом корпусе при каждом старте приложения (занимает миллисекунды).
+
+positive | hello
+positive | hello, nice to meet you
+positive | hi there, have a great day
+positive | I love this product
+positive | this is great, thank you so much
+positive | excellent service and fast delivery
+positive | the app works perfectly
+positive | amazing experience, highly recommend
+positive | good job, well done team
+positive | I am very happy with the result
+positive | awesome, everything works fine :)
+positive | wonderful support, they helped me quickly
+positive | best purchase this year
+positive | the quality is fantastic
+positive | I like the new design, it is beautiful
+positive | thanks, that was really helpful
+positive | great performance and stable work
+positive | everything is fine, I am satisfied
+positive | the movie was brilliant and fun
+positive | nice and friendly staff
+positive | привет
+positive | привет, рад тебя видеть
+positive | здравствуйте, хорошего дня
+positive | отличный сервис, всё понравилось
+positive | спасибо большое, очень помогли
+positive | мне нравится это приложение
+positive | прекрасная работа, молодцы
+positive | всё работает отлично и быстро
+positive | очень доволен покупкой
+positive | замечательная поддержка, ответили сразу
+positive | лучший продукт, рекомендую
+positive | качество супер, буду заказывать ещё
+positive | красивый и удобный интерфейс
+positive | хорошо сделано, спасибо команде
+positive | приятно пользоваться, всё понятно
+positive | восторг, лучше чем ожидал
+positive | быстрая доставка и вежливый курьер
+positive | классно, мне очень понравилось
+positive | работает стабильно, я рад
+positive | отличная идея, поддерживаю
+
+negative | I hate this
+negative | this is terrible and slow
+negative | awful service, never again
+negative | the app crashes all the time
+negative | very bad quality, I want a refund
+negative | worst experience ever
+negative | it does not work at all
+negative | I am disappointed and angry
+negative | the delivery was late and the box was broken
+negative | horrible support, nobody answers
+negative | this is a waste of money
+negative | buggy and ugly interface
+negative | I don't like it
+negative | poor performance and many errors :(
+negative | the movie was boring and too long
+negative | rude staff and dirty room
+negative | it is not good
+negative | the update broke everything
+negative | I am not satisfied
+negative | sad and frustrating result
+negative | ужасно, ничего не работает
+negative | мне не нравится это приложение
+negative | плохое качество, верните деньги
+negative | отвратительный сервис, больше не приду
+negative | постоянно зависает и вылетает
+negative | худший опыт в моей жизни
+negative | очень разочарован покупкой
+negative | доставка опоздала, коробка сломана
+negative | поддержка не отвечает, это ужас
+negative | зря потратил деньги
+negative | неудобный и некрасивый интерфейс
+negative | медленно и с ошибками
+negative | скучный фильм, жалею о потраченном времени
+negative | грубый персонал и грязно
+negative | не работает после обновления
+negative | это не хорошо
+negative | я недоволен результатом
+negative | кошмар, всё сломалось
+negative | плохо, очень плохо
+negative | обидно и неприятно
+
+neutral | the meeting is scheduled for monday
+neutral | the report contains three sections
+neutral | please send the document by email
+neutral | the store opens at nine
+neutral | the package weighs two kilograms
+neutral | today is tuesday
+neutral | the train leaves at 10 am
+neutral | the file was uploaded to the server
+neutral | we use kubernetes and docker
+neutral | the price is listed on the website
+neutral | the office is on the second floor
+neutral | I will call you tomorrow
+neutral | the system has two nodes
+neutral | the order number is in the letter
+neutral | the book has 300 pages
+neutral | it is raining in the city
+neutral | the cluster runs three replicas
+neutral | the update will be installed tonight
+neutral | the course starts in september
+neutral | the table has four columns
+neutral | встреча назначена на понедельник
+neutral | отчёт состоит из трёх разделов
+neutral | отправьте документ по почте
+neutral | магазин открывается в девять
+neutral | посылка весит два килограмма
+neutral | сегодня вторник
+neutral | поезд отправляется в десять утра
+neutral | файл загружен на сервер
+neutral | мы используем kubernetes и docker
+neutral | цена указана на сайте
+neutral | офис находится на втором этаже
+neutral | я позвоню завтра
+neutral | в кластере два узла
+neutral | номер заказа указан в письме
+neutral | в книге триста страниц
+neutral | в городе идёт дождь
+neutral | приложение запущено в трёх репликах
+neutral | обновление установят вечером
+neutral | занятия начинаются в сентябре
+neutral | в таблице четыре столбца

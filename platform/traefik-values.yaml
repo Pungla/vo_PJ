@@ -1,0 +1,33 @@
+# Значения Helm-чарта traefik/traefik (версия чарта 43.x, Traefik v3.8): контроллер Ingress для Minikube.
+# Выбран вместо ingress-nginx (аддон minikube), который выведен из поддержки в марте 2026 года.
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+  name: traefik
+
+providers:
+  kubernetesIngress:
+    enabled: true             # обрабатывать стандартные ресурсы networking.k8s.io/v1 Ingress
+  kubernetesCRD:
+    enabled: true
+
+service:
+  spec:
+    type: LoadBalancer        # внешний IP выдаёт `minikube tunnel`
+
+ports:
+  web:
+    exposedPort: 80
+  websecure:
+    expose:
+      default: false          # HTTPS в учебном кластере не публикуем
+
+accessLog:
+  enabled: true               # журнал запросов: видно, на какой под ушёл запрос
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
