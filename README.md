@@ -121,13 +121,3 @@ kubectl logs -n sentiment job/load-test | tail -30  # итог fortio: RPS и п
 
 Дашборд Grafana генерируется скриптом `node monitoring/generate-dashboard.js`, он записывает JSON и ConfigMap.
 
-## Скриншоты
-
-Все шаги задокументированы в [docs/screenshots](docs/screenshots): установка Minikube и диагностика кластера (01–07), код и Dockerfile (08–09), сборка, размер и запуск образа (10–12), развёртывание, LoadBalancer, Ingress и HPA (13–19), мониторинг (20–26), нагрузочный тест и масштабирование (27–33).
-
-## Трудности и решения
-
-- **Медленная загрузка с storage.googleapis.com и GitHub.** Скорость одного соединения ограничена примерно до 45–70 КБ/с. Решение — `aria2c` в 16 соединений: Minikube скачался за минуту (2,6 МиБ/с) вместо часа.
-- **Minikube v1.39 по умолчанию использует containerd и берёт preload с GitHub.** Архив preload для containerd скачан из официального бакета Minikube на GCS с проверкой MD5, образ kicbase — из его зеркала на Docker Hub (тот же digest).
-- **ingress-nginx выведен из поддержки** (Kubernetes SIG Network, март 2026). В качестве контроллера Ingress выбран Traefik. В Helm-чарте 43.x изменилась схема values: тип сервиса задаётся в `service.spec.type`, журнал доступа — в `accessLog.enabled`.
-- **`minikube tunnel` в WSL выдаёт LoadBalancer-сервисам адрес 127.0.0.1**, поэтому два сервиса на порту 80 конфликтуют. Service приложения переведён на порт 8080.
